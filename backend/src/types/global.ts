@@ -9,4 +9,13 @@ export interface IImage{
 
 
 
+export interface IJwtpayload{
+    _id:mongoose.Types.ObjectId;
+    email:string;
+    role:Role;
+}
 
+export interface IJwtReturn extends IJwtpayload{
+    iat:number;
+    exp:number;
+}
