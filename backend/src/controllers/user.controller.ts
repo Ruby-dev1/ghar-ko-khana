@@ -27,6 +27,21 @@ export const getMyProfile = catchAsync(async(req:Request, res:Response,next:Next
 
 //* updateMyProfile
 
+export const updateMyProfile = catchAsync(async(req:Request,res:Response,next:NextFunction)=>{
+    const user = await User.findById(req.user?._id);
+
+    if(!user){
+        throw new AppError("user not found",404)
+    }
+    res.status(200).json({
+        message:"profile fetched successfully",
+        success: true,
+        status:"success",
+        data:user
+
+    })
+})
+
 
 //* get all users
 
