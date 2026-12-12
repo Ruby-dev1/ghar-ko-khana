@@ -13,9 +13,10 @@ export const authenticate = (roles?:Role[])=>{
 
             //* 1. get access_token
 
-            const cookies = req.cookies;
-            console.log(cookies);
-            const access_token= cookies["access_token"];
+            // const cookies = req.cookies;
+           // console.log(cookies);
+            // const access_token= cookies["access_token"];
+            const access_token = req.cookies?.access_token;
 
             if(!access_token){
                 throw new AppError("unauthorized , login required",401)
@@ -30,7 +31,7 @@ export const authenticate = (roles?:Role[])=>{
             throw new AppError("Invalid token. Login required",401);
         }
 
-        console.log(decoded_data);
+       // console.log(decoded_data);
 
         //* 3. check token expiry
 
@@ -38,12 +39,11 @@ export const authenticate = (roles?:Role[])=>{
 
             //* clear cookie
 
-            res.clearCookie("access_token",{
-                httpOnly:ENV_CONFIG.NODE_ENV==="development"?false:true,
-                secure:ENV_CONFIG.NODE_ENV==="development"?false:true,
-                maxAge:7*24*60*60*1000,
-                sameSite:ENV_CONFIG.NODE_ENV==="development"? "lax": "none",
-            });
+           res.clearCookie("access_token", {
+    httpOnly: true,
+    secure: ENV_CONFIG.NODE_ENV !== "development",
+    sameSite: ENV_CONFIG.NODE_ENV === "development" ? "lax" : "none",
+});
             throw new AppError("Token expired.Access denied",401);
         }
 
