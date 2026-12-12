@@ -24,32 +24,31 @@ const UserSchema = new Schema<IUser>(
       minLength: [3, "name must be atleast 3 characters long"],
       trim: true,
     },
-    email: {
-      type: String,
-      required: [true, "email is required"],
-      unique: true,
-      trim: true,
-    },
-
-    password: {
-      type: String,
-      required: [true, "password is required"],
-      minLength: [6, "password must be atleast 6 characters long"],
-      trim: true,
-      select: false,
-    },
+  email: {
+    type: String,
+    required: [true, "email is required"],
+    unique: true,
+    trim: true,
+    lowercase: true,
+},
+   password: {
+    type: String,
+    required: [true, "password is required"],
+    minlength: [8, "password must be at least 8 characters long"],
+    select: false,
+},
 
     profile_image: {
       type: ImageSchema,
       required: false,
     },
-
-    phone: {
-      type: String,
-      required: [true, "phone number is required"],
-      minLength: [10, "phone number should be  10 characters long"],
-      unique: true,
-    },
+phone: {
+    type: String,
+    required: [true, "phone number is required"],
+    minlength: [10, "phone number must be at least 10 characters"],
+    unique: true,
+    trim: true,
+},
     role: {
       type: String,
       enum: Object.values(Role),
