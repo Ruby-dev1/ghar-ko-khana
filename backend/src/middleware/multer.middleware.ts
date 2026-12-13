@@ -1,59 +1,41 @@
+
 import multer, { FileFilterCallback } from "multer";
-import fs from "fs";
-import AppError from "../utils/AppError.utils";
 import { Request } from "express";
 
+export const uploader = () => {
 
-export const uploader = ()=>{
-    const folder = "uploads/";
-    const file_size = 5*1024*1024; //5MB
+    const file_size = 5 * 1024 * 1024; // 5 MB
 
-if(!fs.existsSync(folder)){
-    fs.mkdirSync(folder,{recursive:true});
-}
+    //* Multer memory storage
+    const storage = multer.memoryStorage();
 
-//* multer disk storage
-const storage = multer.diskStorage({
-    destination:(req,file,cb)=>{
-        cb(null,folder);
-    },
+    //* File filter
+    const fileFilter = (
+        req: Request,
+        file: Express.Multer.File,
+        callback: FileFilterCallback,
+    ) => {
+        const allowed_mime_types = [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+        ];
 
-    filename:(req,file,cb)=>{
-         const file_name= Date.now() + "-" + file.originalname;
-         cb(null,file_name);
-    }
-
-})
-
-//* file filter
-
-const fileFilter=(
-    req:Request,
-    file:Express.Multer.File,
-    callback:FileFilterCallback,
-
-)=>{
-    const allowed_mime_types = ["image/jpeg","image/png","image/svg+xml"];
-
-    if(!allowed_mime_types.includes(file.mimetype)){
-        callback(new AppError(`${file.mimetype }is not allowed`,422))
-    }
-    else{
-        callback(null,true);
+        if (!allowed_mime_types.includes(file.mimetype)) {
+            callback(new Error(`${file.mimetype} is not allowed`));
+        } else {
+            callback(null, true);
+        }
     };
+
+    //* Multer upload instance
+    const upload = multer({
+        storage,
+        fileFilter,
+        limits: {
+            fileSize: file_size,
+        },
+    });
+
+    return upload;
 };
-
-//* multer upload instances
-
-const upload = multer({
-    storage: storage,
-    fileFilter:fileFilter,
-
-    limits:{
-        fileSize:file_size,
-
-    },
-});
-return upload;
-
-}
