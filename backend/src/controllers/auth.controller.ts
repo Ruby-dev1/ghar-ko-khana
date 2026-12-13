@@ -1,5 +1,5 @@
-// import { Request, Response ,NextFunction } from "express";
-// import { catchAsync } from "../utils/catchAsync.utils";
+ import { Request, Response ,NextFunction } from "express";
+ import { catchAsync } from "../utils/catchAsync.utils";
 // import AppError from "../utils/AppError.utils";
 // import User from "../models/user.model";
 // import {hashPassword, comparePassword} from "../bcrypt.utils"
@@ -7,7 +7,7 @@
 
 
 
-// export const register = catchAsync(async(req:Request,res:Response, next:NextFunction)=>{
+export const register = catchAsync(async(req:Request,res:Response, next:NextFunction)=>{
 
 
 
@@ -35,7 +35,7 @@
 
 //     const hashPass = await hashPassword(password);
 //     user.password = hashPass;
-// })
+})
 
 
 
