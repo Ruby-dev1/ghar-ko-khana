@@ -8,6 +8,7 @@ import { registerUserSchema } from "../validators/auth.validators";
 
 const router = express.Router();
 
+
 const upload = uploader();
 
 //* register
