@@ -37,4 +37,14 @@ export const register = catchAsync(async(req:Request,res:Response, next:NextFunc
     if(!phone){
         throw new AppError("phone number is required",400);
     }
+
+    const user = new User({email, password, full_name,phone})
+
+
+    //* hash password - 
+
+    const hashPass = await hashPassword(password);
+    user.password = hashPass;
+
+    
 })
