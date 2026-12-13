@@ -27,4 +27,14 @@ export const register = catchAsync(async(req:Request,res:Response, next:NextFunc
         throw new AppError("full_name is required",400);
     
     }
+    if(!email){
+        throw new AppError("email is required",400);
+    }
+
+    if(!password){
+        throw new AppError("password is required",400)
+    }
+    if(!phone){
+        throw new AppError("phone number is required",400);
+    }
 })
