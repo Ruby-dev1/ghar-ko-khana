@@ -11,6 +11,7 @@ export const validate = (schema:z.ZodObject)=>{
             query:req.query,
         });
 
+
         //! if error
 
         if(!result.success){
