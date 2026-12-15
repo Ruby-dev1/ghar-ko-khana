@@ -2,7 +2,7 @@ import cloudinary from "../config/cloudinary.config";
 import AppError from "./AppError.utils";
 
 
-//* upload to image to cloudinary
+//* upload image to cloudinary
 
 export const uploadToCloudinary=(
     file:Express.Multer.File,
@@ -49,3 +49,18 @@ export const uploadToCloudinary=(
 
 };
 
+//* Delete image from cloudinary
+
+
+export const deleteFile = async(public_id:string)=>{
+    try{
+        const result = await cloudinary.uploader.destroy(public_id)
+        if(result.result!="ok"&& result.result!="Not Found"){
+            throw new AppError("Failed to delete image",500)
+        }
+
+    }
+    catch(error){
+        throw new AppError("something went wrong when deleting image",500)
+    }
+};
