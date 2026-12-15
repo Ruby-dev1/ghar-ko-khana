@@ -46,5 +46,13 @@ export const register = catchAsync(async(req:Request,res:Response, next:NextFunc
     const hashPass = await hashPassword(password);
     user.password = hashPass;
 
-    
+    //* hadnle profile_image upload 
+
+    if(file){
+        //*upload to cloudinary
+
+      //  const {P} = await uploadToCloudinary(file,uploadFolder)
+    }
+
+
 })
