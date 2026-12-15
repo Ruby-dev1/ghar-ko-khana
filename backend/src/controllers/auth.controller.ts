@@ -10,6 +10,7 @@ import { sendResponse } from "../utils/sendrespoonse.utils";
 import { sendEmail } from "../utils/emailservice.utils";
 import { newLoginDetectedHtml,accountCreatedHtml } from "../utils/emailTemplates.utils";
 import { uploadToCloudinary } from "../utils/cloudinary.utils";
+import { registerUserSchema } from "../validators/auth.validators";
 
 const uploadFolder = "profile_images";
 
@@ -24,20 +25,7 @@ export const register = catchAsync(async(req:Request,res:Response, next:NextFunc
     const file = req.file;
     console.log(file);
 
-    if(!full_name){
-        throw new AppError("full_name is required",400);
-    
-    }
-    if(!email){
-        throw new AppError("email is required",400);
-    }
-
-    if(!password){
-        throw new AppError("password is required",400)
-    }
-    if(!phone){
-        throw new AppError("phone number is required",400);
-    }
+  
 
     const user = new User({email, password, full_name,phone})
 
@@ -57,6 +45,7 @@ export const register = catchAsync(async(req:Request,res:Response, next:NextFunc
     }
 
 
+    //! save user
     await user.save();
 
 })

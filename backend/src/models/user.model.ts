@@ -12,6 +12,10 @@ export interface IUser extends Document {
   profile_image: IImage;
   phone: string;
   role: Role;
+
+  is_email_verified: boolean;
+  email_verification_token?:string;
+  email_verification_expiry?:Date;
 }
 
 //* User schema
@@ -56,6 +60,19 @@ const UserSchema = new Schema<IUser>(
       enum: Object.values(Role),
       default: Role.USER,
     },
+
+    is_email_verified:{
+      type:Boolean,
+      default:false,
+    },
+    email_verification_token:{
+      type:String,
+      select:false,
+    },
+    email_verification_expiry:{
+      type:Date,
+      select:false,
+    }
   },
 
   { timestamps: true },
