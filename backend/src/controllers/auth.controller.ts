@@ -9,8 +9,9 @@ import ENV_CONFIG from "../config/env.config";
 import { sendResponse } from "../utils/sendrespoonse.utils";
 import { sendEmail } from "../utils/emailservice.utils";
 import { newLoginDetectedHtml,accountCreatedHtml } from "../utils/emailTemplates.utils";
+import { uploadToCloudinary } from "../utils/cloudinary.utils";
 
-const uploadFolder = "/profile_images";
+const uploadFolder = "profile_images";
 
 
 //* register
@@ -51,8 +52,11 @@ export const register = catchAsync(async(req:Request,res:Response, next:NextFunc
     if(file){
         //*upload to cloudinary
 
-      //  const {P} = await uploadToCloudinary(file,uploadFolder)
+     const uploadedImage = await uploadToCloudinary(file,uploadFolder);
+     user.profile_image = uploadedImage;
     }
 
+
+    await user.save();
 
 })

@@ -6,7 +6,7 @@ import AppError from "./AppError.utils";
 
 export const uploadToCloudinary=(
     file:Express.Multer.File,
-    dir:"profile_images"
+    dir:string= "profile_images"
 
 ):Promise<{public_id:string, path:string}>=>{
 
@@ -19,7 +19,7 @@ export const uploadToCloudinary=(
                 resource_type:"image",
                 transformation:{
                     width:1000,
-                    height:100,
+                    height:1000,
                     crop:"fill",
                     gravity:"auto",
                     fetch_format:"auto",
@@ -47,20 +47,4 @@ export const uploadToCloudinary=(
 
     });
 
-};
-
-//* Delete image from cloudinary
-
-
-export const deleteFile = async(public_id:string)=>{
-    try{
-        const result = await cloudinary.uploader.destroy(public_id)
-        if(result.result!="ok"&& result.result!="Not Found"){
-            throw new AppError("Failed to delete image",500)
-        }
-
-    }
-    catch(error){
-        throw new AppError("something went wrong when deleting image",500)
-    }
 };
