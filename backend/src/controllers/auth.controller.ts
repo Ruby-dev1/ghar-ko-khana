@@ -10,8 +10,7 @@ import { sendResponse } from "../utils/sendrespoonse.utils";
 import { sendEmail } from "../utils/emailservice.utils";
 import { newLoginDetectedHtml,accountCreatedHtml } from "../utils/emailTemplates.utils";
 import { uploadToCloudinary } from "../utils/cloudinary.utils";
-import { registerUserSchema } from "../validators/auth.validators";
-
+import crypto from "crypto";
 const uploadFolder = "profile_images";
 
 
@@ -44,6 +43,23 @@ export const register = catchAsync(async(req:Request,res:Response, next:NextFunc
      user.profile_image = uploadedImage;
     }
 
+ //* Generate email verification token
+
+    const verificationToken = crypto.randomBytes(32).toString("hex")
+
+ //* Hash verification token
+const hashedToken = crypto
+.createHash("sha256")
+.update(verificationToken)
+.digest("hex");
+
+
+//* Store hashed token and expiry
+
+user.email_verification_token = hashedToken;
+user.email_verification_expiry= new Date(
+    Date.now()+15*60*1000
+)
 
     //! save user
     await user.save();
