@@ -13,7 +13,6 @@ import { uploadToCloudinary } from "../utils/cloudinary.utils";
 import crypto from "crypto";
 const uploadFolder = "profile_images";
 
-
 //* register
 
 export const register = catchAsync(async(req:Request,res:Response, next:NextFunction)=>{
@@ -61,7 +60,42 @@ user.email_verification_expiry= new Date(
     Date.now()+15*60*1000
 )
 
-    //! save user
-    await user.save();
+
+//* Temporary testing
+console.log("Raw token length", verificationToken.length)
+console.log("Hashed token",hashedToken.length)
+console.log("Raw and hashed token differs", verificationToken!= hashedToken);
+
+console.log("Expiry is 15 minutes:",user.email_verification_expiry.getTime() - Date.now());
+  
+
+//! save user
+await user.save();
+
+
+sendEmail({
+    to:user.email,
+    subject:"Account Created",
+    html:accountCreatedHtml({
+        full_name:user.full_name,
+        email:user.email,
+      createdAt: user.createdAt,
+    })
+})
+
+
+///* converting mongoose doc to js object 
+
+const {password:user_pass,...rest} = user.toObject()
+
+
+//* success response
+
+sendResponse (res,{
+    message:"Account created",
+    statusCode: 201,
+    data:rest,
+
+})
 
 })

@@ -12,6 +12,8 @@ export interface IUser extends Document {
   profile_image: IImage;
   phone: string;
   role: Role;
+  createdAt: Date;
+  updatedAt: Date;
 
   is_email_verified: boolean;
   email_verification_token?:string;

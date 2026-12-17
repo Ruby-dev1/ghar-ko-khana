@@ -16,3 +16,4 @@ const upload = uploader();
 router.post("/register",upload.single("profile_image"), validate(registerUserSchema),register)
 
 
+export default router
