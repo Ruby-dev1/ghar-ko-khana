@@ -237,8 +237,54 @@ export const accountCreatedHtml = ({
   });
 };
 
+
+//6. EMAIL VERIFICATION
+
+export const emailVerificationHtml= ({
+  full_name,
+  verificationUrl,
+
+
+}:{
+  full_name:string,
+  verificationUrl:string,
+}):string=>{
+  const safeName = escapeHtml(full_name)
+  
+const content = `
+  <h2>Verify Your Email Address</h2>
+
+  <p>Hello ${safeName},</p>
+
+  <p>
+    Thank you for registering with Ghar Ko Khana.
+    Please verify your email address to activate your account.
+  </p>
+
+  ${emailButton({
+    text: "Verify My Email",
+    url: verificationUrl,
+  })}
+
+  <p>
+    This verification link expires in 15 minutes.
+  </p>
+`;
+return emailLayout({
+  title: "Verify Your Email Address",
+  content,
+});
+  
+
+
+
+
+}
+
+
+
 // ---------------------------------------------
-// 6. NEW LOGIN DETECTED EMAIL
+// 7. NEW LOGIN DETECTED EMAIL
 // ---------------------------------------------
 
 export const newLoginDetectedHtml = ({
