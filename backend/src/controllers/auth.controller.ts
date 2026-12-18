@@ -139,3 +139,50 @@ sendResponse (res,{
 });
 
 
+//* login
+
+export const login = catchAsync(async(req:Request, res:Response, next:NextFunction)=>{
+
+    const { email, password} = req.body;
+
+
+    //* find user by email
+
+    const user = await User.findOne({email:email}).select("+password");
+
+
+    if(!user){
+        throw new AppError("credentials not matched",400);
+    }
+
+    //* compare password 
+
+    const isPassMatched = await comparePassword(password, user.password);
+
+    if(!isPassMatched){
+        throw new AppError("credentials not matched",400);
+    }
+
+    if(!user.is_email_verified){
+        throw new AppError("please verify your email before logging in ",400)
+    }
+
+    sendEmail({
+        to:user.email,
+        subject:"login Detected",
+        html:newLoginDetectedHtml({
+            full_name:user.full_name,
+            email:user.email,
+            loginTime: new Date (Date.now()),
+  device: req.headers["user-agent"] || "Unknown device",
+
+        }),
+
+
+    })
+
+    //todo: generate jwt token 
+
+})
+
+

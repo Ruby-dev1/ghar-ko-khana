@@ -17,7 +17,7 @@ router.post("/register",upload.single("profile_image"), validate(registerUserSch
 
 //* verify Email
 
-router.get("/verify_Email",verifyEmail)
+router.get("/verify-email",verifyEmail)
 
 
 export default router
