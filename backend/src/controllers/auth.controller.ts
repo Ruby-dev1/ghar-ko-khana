@@ -63,15 +63,6 @@ user.email_verification_expiry= new Date(
     Date.now()+15*60*1000
 )
 
-
-//* Temporary testing
-console.log("Raw token length", verificationToken.length)
-console.log("Hashed token",hashedToken.length)
-console.log("Raw and hashed token differs", verificationToken!= hashedToken);
-
-console.log("Expiry is 15 minutes:",user.email_verification_expiry.getTime() - Date.now());
-  
-
 //! save user
 await user.save();
 
@@ -129,6 +120,11 @@ const user = await User.findOne({
 if(!user){
     return  next(new AppError("Invalid or expired verification token ",400));
 }
+
+user.is_email_verified = true;
+
+user.email_verification_token = undefined;
+user.email_verification_expiry = undefined;
 
 await user.save();
 
