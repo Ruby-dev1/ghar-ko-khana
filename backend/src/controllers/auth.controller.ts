@@ -8,7 +8,7 @@ import { IJwtpayload } from "../types/global";
 import ENV_CONFIG from "../config/env.config";
 import { sendResponse } from "../utils/sendrespoonse.utils";
 import { sendEmail } from "../utils/emailservice.utils";
-import { newLoginDetectedHtml,accountCreatedHtml } from "../utils/emailTemplates.utils";
+import { newLoginDetectedHtml,emailVerificationHtml } from "../utils/emailTemplates.utils";
 import { uploadToCloudinary } from "../utils/cloudinary.utils";
 import crypto from "crypto";
 const uploadFolder = "profile_images";
@@ -46,6 +46,9 @@ export const register = catchAsync(async(req:Request,res:Response, next:NextFunc
 
     const verificationToken = crypto.randomBytes(32).toString("hex")
 
+    const verificationUrl = `http://localhost:8080/api/v1/auth/verify-email?token=${verificationToken
+    }`
+
  //* Hash verification token
 const hashedToken = crypto
 .createHash("sha256")
@@ -74,14 +77,13 @@ await user.save();
 
 
 sendEmail({
-    to:user.email,
-    subject:"Account Created",
-    html:accountCreatedHtml({
-        full_name:user.full_name,
-        email:user.email,
-      createdAt: user.createdAt,
-    })
-})
+    to: user.email,
+    subject: "Verify Your Email Address",
+    html: emailVerificationHtml({
+        full_name: user.full_name,
+        verificationUrl,
+    }),
+});
 
 
 ///* converting mongoose doc to js object 
