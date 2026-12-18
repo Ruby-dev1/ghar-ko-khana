@@ -101,3 +101,45 @@ sendResponse (res,{
 })
 
 })
+
+//* verify email
+
+export const verifyEmail= catchAsync(async(req:Request, res:Response, next:NextFunction)=>{
+
+    const{token} = req.query;
+
+
+    if(!token || typeof token !== "string"){
+        return next (new AppError("verificaiton token is required",400));
+    }
+
+    //* Token hashed
+
+const hashedToken = crypto.
+createHash("sha256")
+.update(token)
+.digest("hex")
+
+const user = await User.findOne({
+    email_verification_token:hashedToken,
+    email_verification_expiry:{$gt:new Date()},
+
+}).select("+email_verification_token +email_verification_expiry")
+
+if(!user){
+    return  next(new AppError("Invalid or expired verification token ",400));
+}
+
+await user.save();
+
+sendResponse (res,{
+    message: "Email verified Successfully",
+    statusCode: 200,
+    data:null
+
+
+})
+
+});
+
+
