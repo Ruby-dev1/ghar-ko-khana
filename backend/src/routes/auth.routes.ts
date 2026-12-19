@@ -1,9 +1,9 @@
 import express from "express";
 import { uploader } from "../middleware/multer.middleware";
-import {register,verifyEmail} from "../controllers/auth.controller";
+import {register,verifyEmail,login} from "../controllers/auth.controller";
 import { authenticate } from "../middleware/auth.middleware";
 import { validate} from "../middleware/validator.middleware";
-import { registerUserSchema } from "../validators/auth.validators";
+import { registerUserSchema ,loginSchema} from "../validators/auth.validators";
 
 
 const router = express.Router();
@@ -19,5 +19,9 @@ router.post("/register",upload.single("profile_image"), validate(registerUserSch
 
 router.get("/verify-email",verifyEmail)
 
+
+//* login
+
+router.post("/login", validate(loginSchema), login);
 
 export default router

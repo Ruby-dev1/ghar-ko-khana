@@ -33,3 +33,24 @@ export const registerUserSchema = z.object({
   params: z.object({}).default({}),
   query: z.object({}).default({}),
 });
+
+
+export const loginSchema = z.object({
+  body:z.object({
+  email:z.email({
+    error:(issue)=>{
+      issue.input===undefined ?
+      "email is required":
+      "invalid email format"
+    }
+  }),
+  password:z
+  .string("password must be string")
+  .min(8,"password must be at least 8 characters long")
+
+  }),
+
+  params:z.object({}).default({}),
+  query:z.object({}).default({})
+
+});
