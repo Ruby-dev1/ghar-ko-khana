@@ -79,7 +79,7 @@ sendEmail({
 
 ///* converting mongoose doc to js object 
 
-const {password:user_pass,...rest} = user.toObject()
+const {password:user_pass, email_verification_expiry,email_verification_token,...rest} = user.toObject()
 
 
 //* success response
@@ -192,9 +192,9 @@ export const login = catchAsync(async(req:Request, res:Response, next:NextFuncti
     const access_token = generateJwtToken(payload)
 
     res.cookie("access_token",access_token,{
-        httpOnly: ENV_CONFIG.NODE_ENV==="development"?false:true,
+        httpOnly:true,
         secure:ENV_CONFIG.NODE_ENV==="development"?false:true,
-        maxAge:7*24*60*60*10000,
+        maxAge:7*24*60*60*1000,
         sameSite:ENV_CONFIG.NODE_ENV==="development"?"lax":"none",
 
     })
@@ -209,7 +209,7 @@ export const login = catchAsync(async(req:Request, res:Response, next:NextFuncti
         statusCode:201,
         data:{
             user:rest,
-            access_token,
+  
         }
     })
 
